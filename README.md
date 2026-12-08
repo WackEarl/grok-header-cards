@@ -1,20 +1,36 @@
-# Header Cards
+# Header Alerts Card
 
-Glocke rechts in der Home-Assistant-Kopfzeile. Die Alerts stehen in einem Menü, nicht direkt in der Leiste. Eine Konfiguration gilt für jede Ansicht.
+An alert bell on the right side of the Home Assistant header. Alerts are shown
+in a menu instead of directly in the toolbar. One configuration applies to
+every view, including subviews.
+
+> This repository was renamed from `WackEarl/grok-header-cards` to
+> `WackEarl/header-alerts-card`. GitHub redirects the old URL. See
+> [Migrating from grok-header-cards](#migrating-from-grok-header-cards).
 
 ## Installation
 
-HACS, Custom Repository `WackEarl/grok-header-cards`, Kategorie Lovelace. Danach herunterladen und den Browser-Cache leeren.
+### HACS (custom repository)
 
-Manuell als Dashboard-Ressource:
+1. Open HACS and go to **Custom repositories** (three-dot menu).
+2. Repository: `WackEarl/header-alerts-card`, category: **Dashboard**.
+3. Download **Header Alerts Card** and clear the browser cache.
 
+HACS adds the dashboard resource automatically (storage-mode dashboards).
+
+### Manual
+
+Copy `lovelace-header-cards.js` to `<config>/www/` and add a dashboard
+resource (Settings → Dashboards → Resources), type **JavaScript module**:
+
+```text
+/local/lovelace-header-cards.js
 ```
-/hacsfiles/grok-header-cards/lovelace-header-cards.js
-```
 
-## Konfiguration
+## Configuration
 
-In der Raw-Config des Dashboards, nicht als Karte auf einer Ansicht:
+Put the configuration in the raw config of the dashboard, not as a card on a
+view:
 
 ```yaml
 header_cards:
@@ -24,15 +40,32 @@ header_cards:
   tap_action: toggle
 ```
 
-`labels` zeigt Entitäten, deren Label so heißt und die `on` sind, als Chips im Mushroom-Stil (wie eine `mushroom-chips-card` mit Entity-Chips im Menü). Reihenfolge: nach Label in der angegebenen Reihenfolge, darin die zuletzt geänderte zuerst. Weitere Optionen:
+`labels` shows entities that carry one of these labels and are `on`, as chips
+in the Mushroom style (like a `mushroom-chips-card` with entity chips in the
+menu). Order: by label in the given order, newest change first within a label.
 
-- `content_info`: `name` (Standard), `state` oder `none`
-- `show_empty`: `true` zeigt „keine Alerts“, wenn nichts an ist
-- `chip_style`: `mushroom` (Standard) oder `list` für die alte Darstellung als volle Zeilen
+| Option | Default | Description |
+| --- | --- | --- |
+| `labels` | `[]` | Label names whose `on` entities are shown as chips. |
+| `cards` | `[]` | Cards hosted in the menu, for example Mushroom via auto-entities. |
+| `badges` | `[]` | Badges shown in the toolbar next to the bell. |
+| `content_info` | `name` | Chip text: `name`, `state` or `none`. |
+| `show_empty` | `false` | `true` shows "keine Alerts" when nothing is on. |
+| `chip_style` | `mushroom` | `mushroom` or `list` for the old full-width rows. |
+| `tap_action` | `toggle` | `toggle`, `more-info` or `none`. |
+| `justify_content` | `right` | Position in the toolbar. |
+| `replace_tabs` | `false` | Hide the view tabs in the header. |
 
-Mushroom-Theme-Variablen wie `--mush-chip-background`, `--mush-chip-border-width`, `--mush-chip-border-color`, `--mush-chip-box-shadow`, `--mush-chip-font-size` und `--mush-chip-font-weight` wirken wie bei Mushroom. Höhe, Icon, Radius und Innenabstand sind wie bei gehosteten Mushroom-Chips fest (36 px, 18 px, 18 px, `0 8px`) und lassen sich über `--header-cards-chip-height`, `--header-cards-chip-icon-size`, `--header-cards-chip-border-radius` und `--header-cards-chip-padding` ändern.
+Mushroom theme variables such as `--mush-chip-background`,
+`--mush-chip-border-width`, `--mush-chip-border-color`,
+`--mush-chip-box-shadow`, `--mush-chip-font-size` and
+`--mush-chip-font-weight` apply as they do for Mushroom. Height, icon, radius
+and padding follow hosted Mushroom chips (36 px, 18 px, 18 px, `0 8px`) and
+can be changed with `--header-cards-chip-height`,
+`--header-cards-chip-icon-size`, `--header-cards-chip-border-radius` and
+`--header-cards-chip-padding`.
 
-Alternativ Karten, zum Beispiel Mushroom über auto-entities:
+Hosted cards, for example Mushroom via auto-entities:
 
 ```yaml
 header_cards:
@@ -46,4 +79,33 @@ header_cards:
             state: "on"
 ```
 
-Ein Tippen schaltet Booleans um. Sensoren und andere Domänen ohne Toggle öffnen die Details.
+A tap toggles booleans. Sensors and other domains without toggle open the
+more-info dialog.
+
+A placed card `type: custom:header-cards` (or `type: custom:header-alerts-card`)
+is only a fallback for a single view and only while the card is on that view.
+For all views use the `header_cards` key in the raw config.
+
+`?hc_perf=1` on the dashboard URL adds performance measurements for the
+deferred mounting of hosted cards.
+
+## Migrating from grok-header-cards
+
+- **Repository:** GitHub redirects `WackEarl/grok-header-cards` to the new
+  name, so an existing HACS entry keeps receiving updates.
+- **Dashboard resource:** HACS stores plugin files under
+  `/hacsfiles/<repository-name>/`. After the next HACS download the file is in
+  `/hacsfiles/header-alerts-card/`. Update the resource URL:
+
+  ```text
+  old: /hacsfiles/grok-header-cards/lovelace-header-cards.js
+  new: /hacsfiles/header-alerts-card/lovelace-header-cards.js
+  ```
+
+- **Card type:** unchanged. `type: custom:header-cards` keeps working and
+  `type: custom:header-alerts-card` is accepted as an additional name. The
+  dashboard key `header_cards` is unchanged.
+
+## License
+
+MIT
