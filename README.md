@@ -4,6 +4,8 @@ An alert bell on the right side of the Home Assistant header. Alerts are shown
 in a menu instead of directly in the toolbar. One configuration applies to
 every view, including subviews.
 
+![Header Alerts Card: alert bell with badge in the header and the opened alert menu](docs/example.png)
+
 > This repository was renamed from `WackEarl/grok-header-cards` to
 > `WackEarl/header-alerts-card`. GitHub redirects the old URL. See
 > [Migrating from grok-header-cards](#migrating-from-grok-header-cards).
