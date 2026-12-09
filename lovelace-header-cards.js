@@ -95,14 +95,18 @@ function hassOf() {
   return (main && main.hass) || (ha && ha.hass) || null;
 }
 
+const SELF_CARD_TYPES = ["custom:header-cards", "custom:header-alerts-card"];
+
+function isSelfCard(card) {
+  return !!card && SELF_CARD_TYPES.includes(card.type);
+}
+
 function normalize(config) {
   if (!config) return null;
   const cards = (Array.isArray(config.cards) ? config.cards : []).filter(
-    (card) => card && card.type !== "custom:header-cards",
+    (card) => card && !isSelfCard(card),
   );
-  const nested = (Array.isArray(config.cards) ? config.cards : []).find(
-    (card) => card && card.type === "custom:header-cards",
-  );
+  const nested = (Array.isArray(config.cards) ? config.cards : []).find(isSelfCard);
   const labels = listOf(config.labels, listOf(nested && nested.labels, []));
   const badges = Array.isArray(config.badges) ? config.badges : [];
   if (!labels.length && !cards.length && !badges.length) return null;
@@ -1521,6 +1525,15 @@ class HeaderCardsEditor extends HTMLElement {
 
 if (!customElements.get("header-cards")) customElements.define("header-cards", HeaderCardsCard);
 if (!customElements.get("header-cards-editor")) customElements.define("header-cards-editor", HeaderCardsEditor);
+
+// Additional tag matching the repository name header-alerts-card. The
+// original tag `header-cards` stays supported; dashboards using either
+// `type: custom:header-cards` or `type: custom:header-alerts-card` work.
+class HeaderAlertsCard extends HeaderCardsCard {}
+class HeaderAlertsCardEditor extends HeaderCardsEditor {}
+
+if (!customElements.get("header-alerts-card")) customElements.define("header-alerts-card", HeaderAlertsCard);
+if (!customElements.get("header-alerts-card-editor")) customElements.define("header-alerts-card-editor", HeaderAlertsCardEditor);
 
 window.customCards = window.customCards || [];
 if (!window.customCards.some((card) => card.type === "header-cards")) {

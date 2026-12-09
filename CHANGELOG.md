@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Repository renamed from `grok-header-cards` to `header-alerts-card`. The
+  HACS display name is now "Header Alerts Card".
+- `type: custom:header-alerts-card` is registered as an additional card tag
+  next to `type: custom:header-cards`. Both tags create the same card, and a
+  nested `custom:header-alerts-card` inside `header_cards.cards` is treated
+  like the original self card.
+- The JavaScript file stays `lovelace-header-cards.js` and the dashboard key
+  stays `header_cards`.
+
+### Added
+- Browser tests for the card registration (`npm test`).
+
 ## [1.0.3] – 2026-11-20
 
 ### Fixed
