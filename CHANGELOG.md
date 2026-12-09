@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.4] – 2026-12-09
 
 ### Changed
 - Repository renamed from `grok-header-cards` to `header-alerts-card`. The

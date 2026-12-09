@@ -28,8 +28,3 @@ jobs:
       - uses: hacs/action@d556e736723344f83838d08488c983a15381059a # 22.5.0
         with:
           category: plugin
-          # topics are a repository setting, set after the rename.
-          # license: GitHub detects the license from the default branch, and
-          # LICENSE only reaches main when this PR is merged. Remove "license"
-          # from this list after the merge.
-          ignore: "topics license"
